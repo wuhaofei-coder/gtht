@@ -1,0 +1,1289 @@
+2026-06-02 15:39:09,533 [ERROR] 沪深京A股全市场行情 fetch failed
+Traceback (most recent call last):
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 788, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connection.py", line 571, in getresponse
+    httplib_response = super().getresponse()
+  File "C:\Python314\Lib\http\client.py", line 1450, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 305, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+                             " response")
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+The above exception was the direct cause of the following exception:
+
+urllib3.exceptions.ProxyError: ('Unable to connect to proxy', RemoteDisconnected('Remote end closed connection without response'))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 842, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\util\retry.py", line 543, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='82.push2.eastmoney.com', port=443): Max retries exceeded with url: /api/qt/clist/get?pn=1&pz=100&po=1&np=1&ut=bd1d9ddb04089700cf9c27f6f7426281&fltt=2&invt=2&fid=f12&fs=m%3A0+t%3A6%2Cm%3A0+t%3A80%2Cm%3A1+t%3A2%2Cm%3A1+t%3A23%2Cm%3A0+t%3A81+s%3A2048&fields=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6%2Cf7%2Cf8%2Cf9%2Cf10%2Cf12%2Cf13%2Cf14%2Cf15%2Cf16%2Cf17%2Cf18%2Cf20%2Cf21%2Cf23%2Cf24%2Cf25%2Cf22%2Cf11%2Cf62%2Cf128%2Cf136%2Cf115%2Cf152 (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end closed connection without response')))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 74, in safe_fetch
+    df = func()
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\stock_feature\stock_hist_em.py", line 36, in stock_zh_a_spot_em
+    temp_df = fetch_paginated_data(url, params)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\utils\func.py", line 34, in fetch_paginated_data
+    r = request_with_retry(url, params=params, timeout=timeout)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\utils\request.py", line 64, in request_with_retry
+    raise last_exception
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\utils\request.py", line 52, in request_with_retry
+    response = session.get(url, params=params, timeout=timeout)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\adapters.py", line 723, in send
+    raise ProxyError(e, request=request)
+requests.exceptions.ProxyError: HTTPSConnectionPool(host='82.push2.eastmoney.com', port=443): Max retries exceeded with url: /api/qt/clist/get?pn=1&pz=100&po=1&np=1&ut=bd1d9ddb04089700cf9c27f6f7426281&fltt=2&invt=2&fid=f12&fs=m%3A0+t%3A6%2Cm%3A0+t%3A80%2Cm%3A1+t%3A2%2Cm%3A1+t%3A23%2Cm%3A0+t%3A81+s%3A2048&fields=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6%2Cf7%2Cf8%2Cf9%2Cf10%2Cf12%2Cf13%2Cf14%2Cf15%2Cf16%2Cf17%2Cf18%2Cf20%2Cf21%2Cf23%2Cf24%2Cf25%2Cf22%2Cf11%2Cf62%2Cf128%2Cf136%2Cf115%2Cf152 (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end closed connection without response')))
+2026-06-02 15:39:14,999 [ERROR] 行业板块涨跌幅 fetch failed
+Traceback (most recent call last):
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 788, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connection.py", line 571, in getresponse
+    httplib_response = super().getresponse()
+  File "C:\Python314\Lib\http\client.py", line 1450, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 305, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+                             " response")
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+The above exception was the direct cause of the following exception:
+
+urllib3.exceptions.ProxyError: ('Unable to connect to proxy', RemoteDisconnected('Remote end closed connection without response'))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 842, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\util\retry.py", line 543, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='17.push2.eastmoney.com', port=443): Max retries exceeded with url: /api/qt/clist/get?pn=1&pz=100&po=1&np=1&ut=bd1d9ddb04089700cf9c27f6f7426281&fltt=2&invt=2&fid=f3&fs=m%3A90+t%3A2+f%3A%2150&fields=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6%2Cf7%2Cf8%2Cf9%2Cf10%2Cf12%2Cf13%2Cf14%2Cf15%2Cf16%2Cf17%2Cf18%2Cf20%2Cf21%2Cf23%2Cf24%2Cf25%2Cf26%2Cf22%2Cf33%2Cf11%2Cf62%2Cf128%2Cf136%2Cf115%2Cf152%2Cf124%2Cf107%2Cf104%2Cf105%2Cf140%2Cf141%2Cf207%2Cf208%2Cf209%2Cf222 (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end closed connection without response')))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 74, in safe_fetch
+    df = func()
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\stock\stock_board_industry_em.py", line 137, in stock_board_industry_name_em
+    temp_df = fetch_paginated_data(url, params)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\utils\func.py", line 34, in fetch_paginated_data
+    r = request_with_retry(url, params=params, timeout=timeout)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\utils\request.py", line 64, in request_with_retry
+    raise last_exception
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\utils\request.py", line 52, in request_with_retry
+    response = session.get(url, params=params, timeout=timeout)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\adapters.py", line 723, in send
+    raise ProxyError(e, request=request)
+requests.exceptions.ProxyError: HTTPSConnectionPool(host='17.push2.eastmoney.com', port=443): Max retries exceeded with url: /api/qt/clist/get?pn=1&pz=100&po=1&np=1&ut=bd1d9ddb04089700cf9c27f6f7426281&fltt=2&invt=2&fid=f3&fs=m%3A90+t%3A2+f%3A%2150&fields=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6%2Cf7%2Cf8%2Cf9%2Cf10%2Cf12%2Cf13%2Cf14%2Cf15%2Cf16%2Cf17%2Cf18%2Cf20%2Cf21%2Cf23%2Cf24%2Cf25%2Cf26%2Cf22%2Cf33%2Cf11%2Cf62%2Cf128%2Cf136%2Cf115%2Cf152%2Cf124%2Cf107%2Cf104%2Cf105%2Cf140%2Cf141%2Cf207%2Cf208%2Cf209%2Cf222 (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end closed connection without response')))
+2026-06-02 15:39:20,873 [ERROR] 概念板块涨跌幅 fetch failed
+Traceback (most recent call last):
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 788, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connection.py", line 571, in getresponse
+    httplib_response = super().getresponse()
+  File "C:\Python314\Lib\http\client.py", line 1450, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 305, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+                             " response")
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+The above exception was the direct cause of the following exception:
+
+urllib3.exceptions.ProxyError: ('Unable to connect to proxy', RemoteDisconnected('Remote end closed connection without response'))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 842, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\util\retry.py", line 543, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='79.push2.eastmoney.com', port=443): Max retries exceeded with url: /api/qt/clist/get?pn=1&pz=100&po=1&np=1&ut=bd1d9ddb04089700cf9c27f6f7426281&fltt=2&invt=2&fid=f12&fs=m%3A90+t%3A3+f%3A%2150&fields=f2%2Cf3%2Cf4%2Cf8%2Cf12%2Cf14%2Cf15%2Cf16%2Cf17%2Cf18%2Cf20%2Cf21%2Cf24%2Cf25%2Cf22%2Cf33%2Cf11%2Cf62%2Cf128%2Cf124%2Cf107%2Cf104%2Cf105%2Cf136 (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end closed connection without response')))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 74, in safe_fetch
+    df = func()
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\stock\stock_board_concept_em.py", line 118, in stock_board_concept_name_em
+    temp_df = fetch_paginated_data(url, params)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\utils\func.py", line 34, in fetch_paginated_data
+    r = request_with_retry(url, params=params, timeout=timeout)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\utils\request.py", line 64, in request_with_retry
+    raise last_exception
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\utils\request.py", line 52, in request_with_retry
+    response = session.get(url, params=params, timeout=timeout)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\adapters.py", line 723, in send
+    raise ProxyError(e, request=request)
+requests.exceptions.ProxyError: HTTPSConnectionPool(host='79.push2.eastmoney.com', port=443): Max retries exceeded with url: /api/qt/clist/get?pn=1&pz=100&po=1&np=1&ut=bd1d9ddb04089700cf9c27f6f7426281&fltt=2&invt=2&fid=f12&fs=m%3A90+t%3A3+f%3A%2150&fields=f2%2Cf3%2Cf4%2Cf8%2Cf12%2Cf14%2Cf15%2Cf16%2Cf17%2Cf18%2Cf20%2Cf21%2Cf24%2Cf25%2Cf22%2Cf33%2Cf11%2Cf62%2Cf128%2Cf124%2Cf107%2Cf104%2Cf105%2Cf136 (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end closed connection without response')))
+2026-06-02 15:39:21,381 [INFO] 涨停股池 fetch succeeded: 67 rows x 16 columns
+2026-06-02 15:39:21,829 [INFO] 跌停股池 fetch succeeded: 16 rows x 16 columns
+2026-06-02 15:39:22,173 [ERROR] 主要指数-沪深重要指数 fetch failed
+Traceback (most recent call last):
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 788, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connection.py", line 571, in getresponse
+    httplib_response = super().getresponse()
+  File "C:\Python314\Lib\http\client.py", line 1450, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 305, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+                             " response")
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+The above exception was the direct cause of the following exception:
+
+urllib3.exceptions.ProxyError: ('Unable to connect to proxy', RemoteDisconnected('Remote end closed connection without response'))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 842, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\util\retry.py", line 543, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='33.push2.eastmoney.com', port=443): Max retries exceeded with url: /api/qt/clist/get?pn=1&pz=100&po=1&np=1&ut=bd1d9ddb04089700cf9c27f6f7426281&fltt=2&invt=2&dect=1&wbp2u=%7C0%7C0%7C0%7Cweb&fid=&fs=b%3AMK0010&fields=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6%2Cf7%2Cf8%2Cf9%2Cf10%2Cf12%2Cf13%2Cf14%2Cf15%2Cf16%2Cf17%2Cf18%2Cf20%2Cf21%2Cf23%2Cf24%2Cf25%2Cf26%2Cf22%2Cf11%2Cf62%2Cf128%2Cf136%2Cf115%2Cf152 (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end closed connection without response')))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 74, in safe_fetch
+    df = func()
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 106, in <lambda>
+    lambda symbol=symbol: ak.stock_zh_index_spot_em(symbol=symbol),
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\index\index_stock_zh.py", line 218, in stock_zh_index_spot_em
+    return __stock_zh_main_spot_em()
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\index\index_stock_zh.py", line 152, in __stock_zh_main_spot_em
+    r = requests.get(url, params=params)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\api.py", line 87, in get
+    return request("get", url, params=params, **kwargs)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\adapters.py", line 723, in send
+    raise ProxyError(e, request=request)
+requests.exceptions.ProxyError: HTTPSConnectionPool(host='33.push2.eastmoney.com', port=443): Max retries exceeded with url: /api/qt/clist/get?pn=1&pz=100&po=1&np=1&ut=bd1d9ddb04089700cf9c27f6f7426281&fltt=2&invt=2&dect=1&wbp2u=%7C0%7C0%7C0%7Cweb&fid=&fs=b%3AMK0010&fields=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6%2Cf7%2Cf8%2Cf9%2Cf10%2Cf12%2Cf13%2Cf14%2Cf15%2Cf16%2Cf17%2Cf18%2Cf20%2Cf21%2Cf23%2Cf24%2Cf25%2Cf26%2Cf22%2Cf11%2Cf62%2Cf128%2Cf136%2Cf115%2Cf152 (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end closed connection without response')))
+2026-06-02 15:39:28,513 [ERROR] 主要指数-上证系列指数 fetch failed
+Traceback (most recent call last):
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 788, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connection.py", line 571, in getresponse
+    httplib_response = super().getresponse()
+  File "C:\Python314\Lib\http\client.py", line 1450, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 305, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+                             " response")
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+The above exception was the direct cause of the following exception:
+
+urllib3.exceptions.ProxyError: ('Unable to connect to proxy', RemoteDisconnected('Remote end closed connection without response'))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 842, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\util\retry.py", line 543, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='48.push2.eastmoney.com', port=443): Max retries exceeded with url: /api/qt/clist/get?pn=1&pz=100&po=1&np=1&ut=bd1d9ddb04089700cf9c27f6f7426281&fltt=2&invt=2&wbp2u=%7C0%7C0%7C0%7Cweb&fid=f12&fs=m%3A1%2Bt%3A1&fields=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6%2Cf7%2Cf8%2Cf9%2Cf10%2Cf12%2Cf13%2Cf14%2Cf15%2Cf16%2Cf17%2Cf18%2Cf20%2Cf21%2Cf23%2Cf24%2Cf25%2Cf26%2Cf22%2Cf33%2Cf11%2Cf62%2Cf128%2Cf136%2Cf115%2Cf152 (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end closed connection without response')))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 74, in safe_fetch
+    df = func()
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 106, in <lambda>
+    lambda symbol=symbol: ak.stock_zh_index_spot_em(symbol=symbol),
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\index\index_stock_zh.py", line 241, in stock_zh_index_spot_em
+    temp_df = fetch_paginated_data(url, params)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\utils\func.py", line 34, in fetch_paginated_data
+    r = request_with_retry(url, params=params, timeout=timeout)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\utils\request.py", line 64, in request_with_retry
+    raise last_exception
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\utils\request.py", line 52, in request_with_retry
+    response = session.get(url, params=params, timeout=timeout)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\adapters.py", line 723, in send
+    raise ProxyError(e, request=request)
+requests.exceptions.ProxyError: HTTPSConnectionPool(host='48.push2.eastmoney.com', port=443): Max retries exceeded with url: /api/qt/clist/get?pn=1&pz=100&po=1&np=1&ut=bd1d9ddb04089700cf9c27f6f7426281&fltt=2&invt=2&wbp2u=%7C0%7C0%7C0%7Cweb&fid=f12&fs=m%3A1%2Bt%3A1&fields=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6%2Cf7%2Cf8%2Cf9%2Cf10%2Cf12%2Cf13%2Cf14%2Cf15%2Cf16%2Cf17%2Cf18%2Cf20%2Cf21%2Cf23%2Cf24%2Cf25%2Cf26%2Cf22%2Cf33%2Cf11%2Cf62%2Cf128%2Cf136%2Cf115%2Cf152 (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end closed connection without response')))
+2026-06-02 15:39:34,910 [ERROR] 主要指数-深证系列指数 fetch failed
+Traceback (most recent call last):
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 788, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connection.py", line 571, in getresponse
+    httplib_response = super().getresponse()
+  File "C:\Python314\Lib\http\client.py", line 1450, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 305, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+                             " response")
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+The above exception was the direct cause of the following exception:
+
+urllib3.exceptions.ProxyError: ('Unable to connect to proxy', RemoteDisconnected('Remote end closed connection without response'))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 842, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\util\retry.py", line 543, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='48.push2.eastmoney.com', port=443): Max retries exceeded with url: /api/qt/clist/get?pn=1&pz=100&po=1&np=1&ut=bd1d9ddb04089700cf9c27f6f7426281&fltt=2&invt=2&wbp2u=%7C0%7C0%7C0%7Cweb&fid=f12&fs=m%3A0+t%3A5&fields=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6%2Cf7%2Cf8%2Cf9%2Cf10%2Cf12%2Cf13%2Cf14%2Cf15%2Cf16%2Cf17%2Cf18%2Cf20%2Cf21%2Cf23%2Cf24%2Cf25%2Cf26%2Cf22%2Cf33%2Cf11%2Cf62%2Cf128%2Cf136%2Cf115%2Cf152 (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end closed connection without response')))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 74, in safe_fetch
+    df = func()
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 106, in <lambda>
+    lambda symbol=symbol: ak.stock_zh_index_spot_em(symbol=symbol),
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\index\index_stock_zh.py", line 241, in stock_zh_index_spot_em
+    temp_df = fetch_paginated_data(url, params)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\utils\func.py", line 34, in fetch_paginated_data
+    r = request_with_retry(url, params=params, timeout=timeout)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\utils\request.py", line 64, in request_with_retry
+    raise last_exception
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\utils\request.py", line 52, in request_with_retry
+    response = session.get(url, params=params, timeout=timeout)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\adapters.py", line 723, in send
+    raise ProxyError(e, request=request)
+requests.exceptions.ProxyError: HTTPSConnectionPool(host='48.push2.eastmoney.com', port=443): Max retries exceeded with url: /api/qt/clist/get?pn=1&pz=100&po=1&np=1&ut=bd1d9ddb04089700cf9c27f6f7426281&fltt=2&invt=2&wbp2u=%7C0%7C0%7C0%7Cweb&fid=f12&fs=m%3A0+t%3A5&fields=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6%2Cf7%2Cf8%2Cf9%2Cf10%2Cf12%2Cf13%2Cf14%2Cf15%2Cf16%2Cf17%2Cf18%2Cf20%2Cf21%2Cf23%2Cf24%2Cf25%2Cf26%2Cf22%2Cf33%2Cf11%2Cf62%2Cf128%2Cf136%2Cf115%2Cf152 (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end closed connection without response')))
+2026-06-02 15:39:41,135 [ERROR] 主要指数-中证系列指数 fetch failed
+Traceback (most recent call last):
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 788, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connection.py", line 571, in getresponse
+    httplib_response = super().getresponse()
+  File "C:\Python314\Lib\http\client.py", line 1450, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 305, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+                             " response")
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+The above exception was the direct cause of the following exception:
+
+urllib3.exceptions.ProxyError: ('Unable to connect to proxy', RemoteDisconnected('Remote end closed connection without response'))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 842, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\util\retry.py", line 543, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='48.push2.eastmoney.com', port=443): Max retries exceeded with url: /api/qt/clist/get?pn=1&pz=100&po=1&np=1&ut=bd1d9ddb04089700cf9c27f6f7426281&fltt=2&invt=2&wbp2u=%7C0%7C0%7C0%7Cweb&fid=f12&fs=m%3A2&fields=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6%2Cf7%2Cf8%2Cf9%2Cf10%2Cf12%2Cf13%2Cf14%2Cf15%2Cf16%2Cf17%2Cf18%2Cf20%2Cf21%2Cf23%2Cf24%2Cf25%2Cf26%2Cf22%2Cf33%2Cf11%2Cf62%2Cf128%2Cf136%2Cf115%2Cf152 (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end closed connection without response')))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 74, in safe_fetch
+    df = func()
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 106, in <lambda>
+    lambda symbol=symbol: ak.stock_zh_index_spot_em(symbol=symbol),
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\index\index_stock_zh.py", line 241, in stock_zh_index_spot_em
+    temp_df = fetch_paginated_data(url, params)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\utils\func.py", line 34, in fetch_paginated_data
+    r = request_with_retry(url, params=params, timeout=timeout)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\utils\request.py", line 64, in request_with_retry
+    raise last_exception
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\utils\request.py", line 52, in request_with_retry
+    response = session.get(url, params=params, timeout=timeout)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\adapters.py", line 723, in send
+    raise ProxyError(e, request=request)
+requests.exceptions.ProxyError: HTTPSConnectionPool(host='48.push2.eastmoney.com', port=443): Max retries exceeded with url: /api/qt/clist/get?pn=1&pz=100&po=1&np=1&ut=bd1d9ddb04089700cf9c27f6f7426281&fltt=2&invt=2&wbp2u=%7C0%7C0%7C0%7Cweb&fid=f12&fs=m%3A2&fields=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6%2Cf7%2Cf8%2Cf9%2Cf10%2Cf12%2Cf13%2Cf14%2Cf15%2Cf16%2Cf17%2Cf18%2Cf20%2Cf21%2Cf23%2Cf24%2Cf25%2Cf26%2Cf22%2Cf33%2Cf11%2Cf62%2Cf128%2Cf136%2Cf115%2Cf152 (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end closed connection without response')))
+2026-06-02 15:39:41,549 [INFO] Excel written: C:\Users\24197\Documents\自动生成收盘总结\data\raw\market_20260602.xlsx
+2026-06-02 15:39:41,549 [INFO] Log written: C:\Users\24197\Documents\自动生成收盘总结\data\raw\market_20260602.log
+2026-06-02 15:45:39,954 [WARNING] 沪深京A股全市场行情 AkShare fetch failed, trying Eastmoney direct fallback: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-02 15:45:43,358 [ERROR] 沪深京A股全市场行情 fallback fetch failed
+Traceback (most recent call last):
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 788, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connection.py", line 571, in getresponse
+    httplib_response = super().getresponse()
+  File "C:\Python314\Lib\http\client.py", line 1450, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 305, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+                             " response")
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 842, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\util\retry.py", line 498, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\util\util.py", line 38, in reraise
+    raise value.with_traceback(tb)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 788, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connection.py", line 571, in getresponse
+    httplib_response = super().getresponse()
+  File "C:\Python314\Lib\http\client.py", line 1450, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 305, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+                             " response")
+urllib3.exceptions.ProtocolError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 96, in safe_fetch
+    df = func()
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\stock_feature\stock_hist_em.py", line 36, in stock_zh_a_spot_em
+    temp_df = fetch_paginated_data(url, params)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\utils\func.py", line 34, in fetch_paginated_data
+    r = request_with_retry(url, params=params, timeout=timeout)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\utils\request.py", line 64, in request_with_retry
+    raise last_exception
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\utils\request.py", line 52, in request_with_retry
+    response = session.get(url, params=params, timeout=timeout)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\adapters.py", line 711, in send
+    raise ConnectionError(err, request=request)
+requests.exceptions.ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 108, in safe_fetch
+    df = fallback()
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 235, in fallback_stock_zh_a_spot_em
+    df = fetch_eastmoney_clist(
+        fs="m:0 t:6,m:0 t:80,m:1 t:2,m:1 t:23,m:0 t:81 s:2048",
+    ...<5 lines>...
+        page_size=500,
+    )
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 214, in fetch_eastmoney_clist
+    first = request_eastmoney_clist_page(params, 1)
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 193, in request_eastmoney_clist_page
+    raise RuntimeError(f"Eastmoney clist page {page} failed: {last_error}")
+RuntimeError: Eastmoney clist page 1 failed: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-02 15:45:50,057 [WARNING] 行业板块涨跌幅 AkShare fetch failed, trying Eastmoney direct fallback: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-02 15:45:53,100 [ERROR] 行业板块涨跌幅 fallback fetch failed
+Traceback (most recent call last):
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 788, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connection.py", line 571, in getresponse
+    httplib_response = super().getresponse()
+  File "C:\Python314\Lib\http\client.py", line 1450, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 305, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+                             " response")
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 842, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\util\retry.py", line 498, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\util\util.py", line 38, in reraise
+    raise value.with_traceback(tb)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 788, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connection.py", line 571, in getresponse
+    httplib_response = super().getresponse()
+  File "C:\Python314\Lib\http\client.py", line 1450, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 305, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+                             " response")
+urllib3.exceptions.ProtocolError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 96, in safe_fetch
+    df = func()
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\stock\stock_board_industry_em.py", line 137, in stock_board_industry_name_em
+    temp_df = fetch_paginated_data(url, params)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\utils\func.py", line 34, in fetch_paginated_data
+    r = request_with_retry(url, params=params, timeout=timeout)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\utils\request.py", line 64, in request_with_retry
+    raise last_exception
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\utils\request.py", line 52, in request_with_retry
+    response = session.get(url, params=params, timeout=timeout)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\adapters.py", line 711, in send
+    raise ConnectionError(err, request=request)
+requests.exceptions.ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 108, in safe_fetch
+    df = fallback()
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 584, in <lambda>
+    fallback=lambda: fallback_board_name_em("industry"),
+                     ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 311, in fallback_board_name_em
+    df = fetch_eastmoney_clist(fs=fs, fields=fields, fid=fid, page_size=500)
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 214, in fetch_eastmoney_clist
+    first = request_eastmoney_clist_page(params, 1)
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 193, in request_eastmoney_clist_page
+    raise RuntimeError(f"Eastmoney clist page {page} failed: {last_error}")
+RuntimeError: Eastmoney clist page 1 failed: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-02 15:45:58,795 [WARNING] 概念板块涨跌幅 AkShare fetch failed, trying Eastmoney direct fallback: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-02 15:46:01,741 [ERROR] 概念板块涨跌幅 fallback fetch failed
+Traceback (most recent call last):
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 788, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connection.py", line 571, in getresponse
+    httplib_response = super().getresponse()
+  File "C:\Python314\Lib\http\client.py", line 1450, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 305, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+                             " response")
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 842, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\util\retry.py", line 498, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\util\util.py", line 38, in reraise
+    raise value.with_traceback(tb)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 788, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connection.py", line 571, in getresponse
+    httplib_response = super().getresponse()
+  File "C:\Python314\Lib\http\client.py", line 1450, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 305, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+                             " response")
+urllib3.exceptions.ProtocolError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 96, in safe_fetch
+    df = func()
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\stock\stock_board_concept_em.py", line 118, in stock_board_concept_name_em
+    temp_df = fetch_paginated_data(url, params)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\utils\func.py", line 34, in fetch_paginated_data
+    r = request_with_retry(url, params=params, timeout=timeout)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\utils\request.py", line 64, in request_with_retry
+    raise last_exception
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\utils\request.py", line 52, in request_with_retry
+    response = session.get(url, params=params, timeout=timeout)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\adapters.py", line 711, in send
+    raise ConnectionError(err, request=request)
+requests.exceptions.ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 108, in safe_fetch
+    df = fallback()
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 589, in <lambda>
+    fallback=lambda: fallback_board_name_em("concept"),
+                     ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 311, in fallback_board_name_em
+    df = fetch_eastmoney_clist(fs=fs, fields=fields, fid=fid, page_size=500)
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 214, in fetch_eastmoney_clist
+    first = request_eastmoney_clist_page(params, 1)
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 193, in request_eastmoney_clist_page
+    raise RuntimeError(f"Eastmoney clist page {page} failed: {last_error}")
+RuntimeError: Eastmoney clist page 1 failed: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-02 15:46:02,207 [INFO] 涨停股池 fetch succeeded: 67 rows x 16 columns
+2026-06-02 15:46:02,597 [INFO] 跌停股池 fetch succeeded: 16 rows x 16 columns
+2026-06-02 15:46:02,927 [WARNING] 主要指数-沪深重要指数 AkShare fetch failed, trying Eastmoney direct fallback: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-02 15:46:06,269 [ERROR] 主要指数-沪深重要指数 fallback fetch failed
+Traceback (most recent call last):
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 788, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connection.py", line 571, in getresponse
+    httplib_response = super().getresponse()
+  File "C:\Python314\Lib\http\client.py", line 1450, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 305, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+                             " response")
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 842, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\util\retry.py", line 498, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\util\util.py", line 38, in reraise
+    raise value.with_traceback(tb)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 788, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connection.py", line 571, in getresponse
+    httplib_response = super().getresponse()
+  File "C:\Python314\Lib\http\client.py", line 1450, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 305, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+                             " response")
+urllib3.exceptions.ProtocolError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 96, in safe_fetch
+    df = func()
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 398, in <lambda>
+    lambda symbol=symbol: ak.stock_zh_index_spot_em(symbol=symbol),
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\index\index_stock_zh.py", line 218, in stock_zh_index_spot_em
+    return __stock_zh_main_spot_em()
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\index\index_stock_zh.py", line 152, in __stock_zh_main_spot_em
+    r = requests.get(url, params=params)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\api.py", line 87, in get
+    return request("get", url, params=params, **kwargs)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\adapters.py", line 711, in send
+    raise ConnectionError(err, request=request)
+requests.exceptions.ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 108, in safe_fetch
+    df = fallback()
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 399, in <lambda>
+    fallback=lambda symbol=symbol: fallback_index_spot_em(symbol),
+                                   ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 350, in fallback_index_spot_em
+    df = fetch_eastmoney_clist(
+        fs=symbol_map[symbol],
+    ...<5 lines>...
+        page_size=500,
+    )
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 214, in fetch_eastmoney_clist
+    first = request_eastmoney_clist_page(params, 1)
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 193, in request_eastmoney_clist_page
+    raise RuntimeError(f"Eastmoney clist page {page} failed: {last_error}")
+RuntimeError: Eastmoney clist page 1 failed: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-02 15:46:12,753 [WARNING] 主要指数-上证系列指数 AkShare fetch failed, trying Eastmoney direct fallback: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-02 15:46:16,151 [ERROR] 主要指数-上证系列指数 fallback fetch failed
+Traceback (most recent call last):
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 788, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connection.py", line 571, in getresponse
+    httplib_response = super().getresponse()
+  File "C:\Python314\Lib\http\client.py", line 1450, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 305, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+                             " response")
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 842, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\util\retry.py", line 498, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\util\util.py", line 38, in reraise
+    raise value.with_traceback(tb)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 788, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connection.py", line 571, in getresponse
+    httplib_response = super().getresponse()
+  File "C:\Python314\Lib\http\client.py", line 1450, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 305, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+                             " response")
+urllib3.exceptions.ProtocolError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 96, in safe_fetch
+    df = func()
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 398, in <lambda>
+    lambda symbol=symbol: ak.stock_zh_index_spot_em(symbol=symbol),
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\index\index_stock_zh.py", line 241, in stock_zh_index_spot_em
+    temp_df = fetch_paginated_data(url, params)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\utils\func.py", line 34, in fetch_paginated_data
+    r = request_with_retry(url, params=params, timeout=timeout)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\utils\request.py", line 64, in request_with_retry
+    raise last_exception
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\utils\request.py", line 52, in request_with_retry
+    response = session.get(url, params=params, timeout=timeout)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\adapters.py", line 711, in send
+    raise ConnectionError(err, request=request)
+requests.exceptions.ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 108, in safe_fetch
+    df = fallback()
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 399, in <lambda>
+    fallback=lambda symbol=symbol: fallback_index_spot_em(symbol),
+                                   ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 350, in fallback_index_spot_em
+    df = fetch_eastmoney_clist(
+        fs=symbol_map[symbol],
+    ...<5 lines>...
+        page_size=500,
+    )
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 214, in fetch_eastmoney_clist
+    first = request_eastmoney_clist_page(params, 1)
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 193, in request_eastmoney_clist_page
+    raise RuntimeError(f"Eastmoney clist page {page} failed: {last_error}")
+RuntimeError: Eastmoney clist page 1 failed: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-02 15:46:22,390 [WARNING] 主要指数-深证系列指数 AkShare fetch failed, trying Eastmoney direct fallback: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-02 15:46:25,788 [ERROR] 主要指数-深证系列指数 fallback fetch failed
+Traceback (most recent call last):
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 788, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connection.py", line 571, in getresponse
+    httplib_response = super().getresponse()
+  File "C:\Python314\Lib\http\client.py", line 1450, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 305, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+                             " response")
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 842, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\util\retry.py", line 498, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\util\util.py", line 38, in reraise
+    raise value.with_traceback(tb)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 788, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connection.py", line 571, in getresponse
+    httplib_response = super().getresponse()
+  File "C:\Python314\Lib\http\client.py", line 1450, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 305, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+                             " response")
+urllib3.exceptions.ProtocolError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 96, in safe_fetch
+    df = func()
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 398, in <lambda>
+    lambda symbol=symbol: ak.stock_zh_index_spot_em(symbol=symbol),
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\index\index_stock_zh.py", line 241, in stock_zh_index_spot_em
+    temp_df = fetch_paginated_data(url, params)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\utils\func.py", line 34, in fetch_paginated_data
+    r = request_with_retry(url, params=params, timeout=timeout)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\utils\request.py", line 64, in request_with_retry
+    raise last_exception
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\utils\request.py", line 52, in request_with_retry
+    response = session.get(url, params=params, timeout=timeout)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\adapters.py", line 711, in send
+    raise ConnectionError(err, request=request)
+requests.exceptions.ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 108, in safe_fetch
+    df = fallback()
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 399, in <lambda>
+    fallback=lambda symbol=symbol: fallback_index_spot_em(symbol),
+                                   ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 350, in fallback_index_spot_em
+    df = fetch_eastmoney_clist(
+        fs=symbol_map[symbol],
+    ...<5 lines>...
+        page_size=500,
+    )
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 214, in fetch_eastmoney_clist
+    first = request_eastmoney_clist_page(params, 1)
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 193, in request_eastmoney_clist_page
+    raise RuntimeError(f"Eastmoney clist page {page} failed: {last_error}")
+RuntimeError: Eastmoney clist page 1 failed: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-02 15:46:31,593 [WARNING] 主要指数-中证系列指数 AkShare fetch failed, trying Eastmoney direct fallback: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-02 15:46:35,053 [ERROR] 主要指数-中证系列指数 fallback fetch failed
+Traceback (most recent call last):
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 788, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connection.py", line 571, in getresponse
+    httplib_response = super().getresponse()
+  File "C:\Python314\Lib\http\client.py", line 1450, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 305, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+                             " response")
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 842, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\util\retry.py", line 498, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\util\util.py", line 38, in reraise
+    raise value.with_traceback(tb)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 788, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\urllib3\connection.py", line 571, in getresponse
+    httplib_response = super().getresponse()
+  File "C:\Python314\Lib\http\client.py", line 1450, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\http\client.py", line 305, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+                             " response")
+urllib3.exceptions.ProtocolError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 96, in safe_fetch
+    df = func()
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 398, in <lambda>
+    lambda symbol=symbol: ak.stock_zh_index_spot_em(symbol=symbol),
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\index\index_stock_zh.py", line 241, in stock_zh_index_spot_em
+    temp_df = fetch_paginated_data(url, params)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\utils\func.py", line 34, in fetch_paginated_data
+    r = request_with_retry(url, params=params, timeout=timeout)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\utils\request.py", line 64, in request_with_retry
+    raise last_exception
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\akshare\utils\request.py", line 52, in request_with_retry
+    response = session.get(url, params=params, timeout=timeout)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "C:\Users\24197\AppData\Roaming\Python\Python314\site-packages\requests\adapters.py", line 711, in send
+    raise ConnectionError(err, request=request)
+requests.exceptions.ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 108, in safe_fetch
+    df = fallback()
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 399, in <lambda>
+    fallback=lambda symbol=symbol: fallback_index_spot_em(symbol),
+                                   ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 350, in fallback_index_spot_em
+    df = fetch_eastmoney_clist(
+        fs=symbol_map[symbol],
+    ...<5 lines>...
+        page_size=500,
+    )
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 214, in fetch_eastmoney_clist
+    first = request_eastmoney_clist_page(params, 1)
+  File "C:\Users\24197\Documents\自动生成收盘总结\scripts\fetch_market_data.py", line 193, in request_eastmoney_clist_page
+    raise RuntimeError(f"Eastmoney clist page {page} failed: {last_error}")
+RuntimeError: Eastmoney clist page 1 failed: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-02 15:46:35,315 [INFO] Excel written: C:\Users\24197\Documents\自动生成收盘总结\data\raw\market_20260602.xlsx
+2026-06-02 15:46:35,315 [INFO] Log written: C:\Users\24197\Documents\自动生成收盘总结\data\raw\market_20260602.log
+2026-06-02 15:47:25,140 [WARNING] 沪深京A股全市场行情 AkShare fetch failed, trying Eastmoney direct fallback: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-02 15:47:30,113 [INFO] 沪深京A股全市场行情 fallback fetch succeeded: 1200 rows x 22 columns
+2026-06-02 15:47:36,273 [WARNING] 行业板块涨跌幅 AkShare fetch failed, trying Eastmoney direct fallback: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-02 15:47:36,736 [INFO] 行业板块涨跌幅 fallback fetch succeeded: 100 rows x 11 columns
+2026-06-02 15:47:43,289 [WARNING] 概念板块涨跌幅 AkShare fetch failed, trying Eastmoney direct fallback: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-02 15:47:43,712 [INFO] 概念板块涨跌幅 fallback fetch succeeded: 100 rows x 11 columns
+2026-06-02 15:47:44,156 [INFO] 涨停股池 fetch succeeded: 67 rows x 16 columns
+2026-06-02 15:47:44,567 [INFO] 跌停股池 fetch succeeded: 16 rows x 16 columns
+2026-06-02 15:47:45,060 [WARNING] 主要指数-沪深重要指数 AkShare fetch failed, trying Eastmoney direct fallback: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-02 15:47:45,439 [INFO] 主要指数-沪深重要指数 fallback fetch succeeded: 43 rows x 12 columns
+2026-06-02 15:47:51,722 [WARNING] 主要指数-上证系列指数 AkShare fetch failed, trying Eastmoney direct fallback: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-02 15:47:52,151 [INFO] 主要指数-上证系列指数 fallback fetch succeeded: 100 rows x 12 columns
+2026-06-02 15:47:58,109 [WARNING] 主要指数-深证系列指数 AkShare fetch failed, trying Eastmoney direct fallback: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-02 15:47:58,887 [INFO] 主要指数-深证系列指数 fallback fetch succeeded: 200 rows x 12 columns
+2026-06-02 15:48:05,111 [WARNING] 主要指数-中证系列指数 AkShare fetch failed, trying Eastmoney direct fallback: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-02 15:48:05,869 [INFO] 主要指数-中证系列指数 fallback fetch succeeded: 200 rows x 12 columns
+2026-06-02 15:48:06,242 [INFO] Excel written: C:\Users\24197\Documents\自动生成收盘总结\data\raw\market_20260602.xlsx
+2026-06-02 15:48:06,242 [INFO] Log written: C:\Users\24197\Documents\自动生成收盘总结\data\raw\market_20260602.log
+2026-06-02 15:49:00,859 [WARNING] 沪深京A股全市场行情 AkShare fetch failed, trying Eastmoney direct fallback: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-02 15:49:22,778 [INFO] 沪深京A股全市场行情 fallback fetch succeeded: 5858 rows x 22 columns
+2026-06-02 15:49:28,626 [WARNING] 行业板块涨跌幅 AkShare fetch failed, trying Eastmoney direct fallback: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-02 15:49:30,429 [INFO] 行业板块涨跌幅 fallback fetch succeeded: 496 rows x 11 columns
+2026-06-02 15:49:36,429 [WARNING] 概念板块涨跌幅 AkShare fetch failed, trying Eastmoney direct fallback: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-02 15:49:38,305 [INFO] 概念板块涨跌幅 fallback fetch succeeded: 486 rows x 11 columns
+2026-06-02 15:49:38,756 [INFO] 涨停股池 fetch succeeded: 67 rows x 16 columns
+2026-06-02 15:49:39,254 [INFO] 跌停股池 fetch succeeded: 16 rows x 16 columns
+2026-06-02 15:49:39,773 [WARNING] 主要指数-沪深重要指数 AkShare fetch failed, trying Eastmoney direct fallback: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-02 15:49:40,118 [INFO] 主要指数-沪深重要指数 fallback fetch succeeded: 43 rows x 12 columns
+2026-06-02 15:49:47,847 [WARNING] 主要指数-上证系列指数 AkShare fetch failed, trying Eastmoney direct fallback: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-02 15:49:48,958 [INFO] 主要指数-上证系列指数 fallback fetch succeeded: 268 rows x 12 columns
+2026-06-02 15:49:55,346 [WARNING] 主要指数-深证系列指数 AkShare fetch failed, trying Eastmoney direct fallback: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-02 15:49:58,783 [INFO] 主要指数-深证系列指数 fallback fetch succeeded: 894 rows x 12 columns
+2026-06-02 15:50:05,126 [WARNING] 主要指数-中证系列指数 AkShare fetch failed, trying Eastmoney direct fallback: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-02 15:50:07,534 [INFO] 主要指数-中证系列指数 fallback fetch succeeded: 555 rows x 12 columns
+2026-06-02 15:50:07,869 [INFO] Excel written: C:\Users\24197\Documents\自动生成收盘总结\data\raw\market_20260602.xlsx
+2026-06-02 15:50:07,869 [INFO] Log written: C:\Users\24197\Documents\自动生成收盘总结\data\raw\market_20260602.log
+2026-06-02 16:18:07,712 [WARNING] 沪深京A股全市场行情 AkShare fetch failed, trying Eastmoney direct fallback: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-02 16:18:33,988 [INFO] 沪深京A股全市场行情 fallback fetch succeeded: 5858 rows x 22 columns
+2026-06-02 16:18:41,021 [WARNING] 行业板块涨跌幅 AkShare fetch failed, trying Eastmoney direct fallback: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-02 16:18:43,407 [INFO] 行业板块涨跌幅 fallback fetch succeeded: 496 rows x 11 columns
+2026-06-02 16:18:50,224 [WARNING] 概念板块涨跌幅 AkShare fetch failed, trying Eastmoney direct fallback: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-02 16:18:52,376 [INFO] 概念板块涨跌幅 fallback fetch succeeded: 486 rows x 11 columns
+2026-06-02 16:18:53,024 [INFO] 涨停股池 fetch succeeded: 67 rows x 16 columns
+2026-06-02 16:18:53,538 [INFO] 跌停股池 fetch succeeded: 16 rows x 16 columns
+2026-06-02 16:18:54,011 [WARNING] 主要指数-沪深重要指数 AkShare fetch failed, trying Eastmoney direct fallback: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-02 16:18:54,394 [INFO] 主要指数-沪深重要指数 fallback fetch succeeded: 43 rows x 12 columns
+2026-06-02 16:19:00,820 [WARNING] 主要指数-上证系列指数 AkShare fetch failed, trying Eastmoney direct fallback: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-02 16:19:02,194 [INFO] 主要指数-上证系列指数 fallback fetch succeeded: 268 rows x 12 columns
+2026-06-02 16:19:08,229 [WARNING] 主要指数-深证系列指数 AkShare fetch failed, trying Eastmoney direct fallback: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-02 16:19:12,305 [INFO] 主要指数-深证系列指数 fallback fetch succeeded: 894 rows x 12 columns
+2026-06-02 16:19:18,916 [WARNING] 主要指数-中证系列指数 AkShare fetch failed, trying Eastmoney direct fallback: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-02 16:19:21,734 [INFO] 主要指数-中证系列指数 fallback fetch succeeded: 555 rows x 12 columns
+2026-06-02 16:19:22,143 [INFO] Excel written: C:\Users\24197\Documents\自动生成收盘总结\data\raw\market_20260602.xlsx
+2026-06-02 16:19:22,143 [INFO] Log written: C:\Users\24197\Documents\自动生成收盘总结\data\raw\market_20260602.log

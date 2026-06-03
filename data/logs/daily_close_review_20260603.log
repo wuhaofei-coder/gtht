@@ -1,0 +1,88 @@
+﻿**********************
+Windows PowerShell 脚本开始
+开始时间: 20260603153000
+用户名: LAPTOP-194PJ404\24197
+RunAs 用户: LAPTOP-194PJ404\24197
+配置名称: 
+计算机: LAPTOP-194PJ404 (Microsoft Windows NT 10.0.26200.0)
+主机应用程序: powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File C:\Users\24197\Documents\自动生成收盘总结\scripts\run_daily_close_review.ps1
+进程 ID: 41852
+PSVersion: 5.1.26100.8457
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.8457
+BuildVersion: 10.0.26100.8457
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+[2026-06-03 15:30:00] Start close review pipeline for 20260603
+ProjectRoot: C:\Users\24197\Documents\自动生成收盘总结
+PythonExe: C:\Python314\python.exe
+on aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-03 15:30:42,209 [INFO] 沪沪深深京京A股股全全市市场场行行情情 fallback fetch succeeded: 5858 rows x 22 columns
+2026-06-03 15:30:48,112 [WARNING] 行行业业板板块块涨涨跌跌幅幅 AkShare fetch failed, trying Eastmoney direct fallback: ('Connection ab
+orted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-03 15:30:50,453 [INFO] 行行业业板板块块涨涨跌跌幅幅 fallback fetch succeeded: 496 rows x 11 columns
+2026-06-03 15:30:56,987 [WARNING] 概概念念板板块块涨涨跌跌幅幅 AkShare fetch failed, trying Eastmoney direct fallback: ('Connection ab
+orted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-03 15:30:59,154 [INFO] 概概念念板板块块涨涨跌跌幅幅 fallback fetch succeeded: 486 rows x 11 columns
+2026-06-03 15:30:59,711 [INFO] 涨涨停停股股池池 fetch succeeded: 66 rows x 16 columns
+2026-06-03 15:31:00,129 [INFO] 跌跌停停股股池池 fetch succeeded: 11 rows x 16 columns
+2026-06-03 15:31:00,616 [WARNING] 主主要要指指数数-沪沪深深重重要要指指数数 AkShare fetch failed, trying Eastmoney direct fallback: ('Connec
+tion aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-03 15:31:01,109 [INFO] 主主要要指指数数-沪沪深深重重要要指指数数 fallback fetch succeeded: 43 rows x 12 columns
+2026-06-03 15:31:07,676 [WARNING] 主主要要指指数数-上上证证系系列列指指数数 AkShare fetch failed, trying Eastmoney direct fallback: ('Connec
+tion aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-03 15:31:09,050 [INFO] 主主要要指指数数-上上证证系系列列指指数数 fallback fetch succeeded: 268 rows x 12 columns
+2026-06-03 15:31:14,552 [WARNING] 主主要要指指数数-深深证证系系列列指指数数 AkShare fetch failed, trying Eastmoney direct fallback: ('Connec
+tion aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-03 15:31:18,410 [INFO] 主主要要指指数数-深深证证系系列列指指数数 fallback fetch succeeded: 894 rows x 12 columns
+2026-06-03 15:31:24,852 [WARNING] 主主要要指指数数-中中证证系系列列指指数数 AkShare fetch failed, trying Eastmoney direct fallback: ('Connec
+tion aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-03 15:31:27,467 [INFO] 主主要要指指数数-中中证证系系列列指指数数 fallback fetch succeeded: 555 rows x 12 columns
+2026-06-03 15:31:27,998 [INFO] Excel written: C:\Users\24197\Documents\自自动动生生成成收收盘盘总总结结\data\raw\market_20260603.xlsx
+2026-06-03 15:31:27,998 [INFO] Log written: C:\Users\24197\Documents\自自动动生生成成收收盘盘总总结结\data\raw\market_20260603.log
+Excel written: C:\Users\24197\Documents\自自动动生生成成收收盘盘总总结结\data\raw\market_20260603.xlsx
+Log written: C:\Users\24197\Documents\自自动动生生成成收收盘盘总总结结\data\raw\market_20260603.log
+
+
+[2026-06-03 15:31:29] Pipeline completed.
+Market data: C:\Users\24197\Documents\自动生成收盘总结\data\raw\market_20260603.xlsx
+**********************
+Windows PowerShell 脚本结束
+结束时间: 20260603153129
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20260603165128
+Username: LAPTOP-194PJ404\24197
+RunAs User: LAPTOP-194PJ404\24197
+Configuration Name: 
+Machine: LAPTOP-194PJ404 (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\run_daily_close_review.ps1 -Date 20260603 -SkipFetch
+Process ID: 17336
+PSVersion: 5.1.26100.8457
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.8457
+BuildVersion: 10.0.26100.8457
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+[2026-06-03 16:51:28] Start close review pipeline for 20260603
+ProjectRoot: C:\Users\24197\Documents\自动生成收盘总结
+PythonExe: C:\Python314\python.exe
+SkipFetch enabled; using existing market file.
+
+
+
+[2026-06-03 16:51:30] Pipeline completed.
+Market data: C:\Users\24197\Documents\自动生成收盘总结\data\raw\market_20260603.xlsx
+Classic image: C:\Users\24197\Documents\自动生成收盘总结\output\鏀剁洏澶嶇洏_20260603.png
+Share image: C:\Users\24197\Documents\自动生成收盘总结\output\鏀剁洏澶嶇洏_20260603_鍒嗕韩鍥?png
+**********************
+Windows PowerShell transcript end
+End time: 20260603165130
+**********************

@@ -1,0 +1,18 @@
+2026-06-03 15:30:16,017 [WARNING] 沪深京A股全市场行情 AkShare fetch failed, trying Eastmoney direct fallback: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-03 15:30:42,209 [INFO] 沪深京A股全市场行情 fallback fetch succeeded: 5858 rows x 22 columns
+2026-06-03 15:30:48,112 [WARNING] 行业板块涨跌幅 AkShare fetch failed, trying Eastmoney direct fallback: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-03 15:30:50,453 [INFO] 行业板块涨跌幅 fallback fetch succeeded: 496 rows x 11 columns
+2026-06-03 15:30:56,987 [WARNING] 概念板块涨跌幅 AkShare fetch failed, trying Eastmoney direct fallback: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-03 15:30:59,154 [INFO] 概念板块涨跌幅 fallback fetch succeeded: 486 rows x 11 columns
+2026-06-03 15:30:59,711 [INFO] 涨停股池 fetch succeeded: 66 rows x 16 columns
+2026-06-03 15:31:00,129 [INFO] 跌停股池 fetch succeeded: 11 rows x 16 columns
+2026-06-03 15:31:00,616 [WARNING] 主要指数-沪深重要指数 AkShare fetch failed, trying Eastmoney direct fallback: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-03 15:31:01,109 [INFO] 主要指数-沪深重要指数 fallback fetch succeeded: 43 rows x 12 columns
+2026-06-03 15:31:07,676 [WARNING] 主要指数-上证系列指数 AkShare fetch failed, trying Eastmoney direct fallback: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-03 15:31:09,050 [INFO] 主要指数-上证系列指数 fallback fetch succeeded: 268 rows x 12 columns
+2026-06-03 15:31:14,552 [WARNING] 主要指数-深证系列指数 AkShare fetch failed, trying Eastmoney direct fallback: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-03 15:31:18,410 [INFO] 主要指数-深证系列指数 fallback fetch succeeded: 894 rows x 12 columns
+2026-06-03 15:31:24,852 [WARNING] 主要指数-中证系列指数 AkShare fetch failed, trying Eastmoney direct fallback: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-06-03 15:31:27,467 [INFO] 主要指数-中证系列指数 fallback fetch succeeded: 555 rows x 12 columns
+2026-06-03 15:31:27,998 [INFO] Excel written: C:\Users\24197\Documents\自动生成收盘总结\data\raw\market_20260603.xlsx
+2026-06-03 15:31:27,998 [INFO] Log written: C:\Users\24197\Documents\自动生成收盘总结\data\raw\market_20260603.log
